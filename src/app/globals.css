@@ -3,21 +3,128 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0D6E3A;
+  --foreground: #FFF8E7;
+  --green: #0D6E3A;
+  --green-dark: #084D28;
+  --green-deep: #063D1F;
+  --gold: #FFD600;
+  --pink: #E91E8A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(255, 214, 0, 0.4);
+  color: #063D1F;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #084D28;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B8C4E;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD600;
+}
+
+/* Input autofill override */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFF8E7;
+  -webkit-box-shadow: 0 0 0px 1000px #084D28 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Tropical decorative patterns */
+.tropical-border {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #FFD600 0px,
+    #FFD600 8px,
+    #E91E8A 8px,
+    #E91E8A 16px,
+    #FFD600 16px,
+    #FFD600 24px,
+    transparent 24px,
+    transparent 28px
+  );
+  background-size: 28px 4px;
+  background-repeat: repeat-x;
+}
+
+/* Wave animation for decorative elements */
+.wave-line {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20' viewBox='0 0 120 20'%3E%3Cpath d='M0 10 Q15 0 30 10 Q45 20 60 10 Q75 0 90 10 Q105 20 120 10' fill='none' stroke='%23FFD600' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  height: 20px;
+}
+
+/* Palm tree sway */
+@keyframes palm-sway {
+  0%, 100% { transform: rotate(-2deg) scaleX(1); }
+  50% { transform: rotate(2deg) scaleX(-1); }
+}
+
+/* Glowing button */
+.btn-gold {
+  background: #FFD600;
+  color: #063D1F;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(255, 214, 0, 0.3);
+}
+
+.btn-gold:hover {
+  background: #E6BF00;
+  box-shadow: 0 6px 30px rgba(255, 214, 0, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-pink {
+  background: #E91E8A;
+  color: #FFF8E7;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(233, 30, 138, 0.3);
+}
+
+.btn-pink:hover {
+  background: #FF3DA0;
+  box-shadow: 0 6px 30px rgba(233, 30, 138, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-pink:active {
+  transform: translateY(0) scale(0.98);
 }
 
 @layer utilities {

@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HH Goa 2026 Builder ID Card Generator 🛠️🌴
 
-## Getting Started
+A fully client-side ID card generator for HH Goa 2026. Upload your photo, fill in your details, and instantly get a branded festival badge you can download as PNG and share to X.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+![Tailwind](https://img.shields.io/badge/Tailwind-3-38bdf8)
+
+## Features
+
+- 📸 **Photo Upload** — Drop or tap to upload (JPG, PNG, WebP, HEIC supported)
+- 🎨 **Live Preview** — Canvas re-renders instantly on every keystroke
+- 🎲 **Random Builder Titles** — Fun auto-generated titles with reroll
+- 📥 **Download as PNG** — Real file download, not a screenshot
+- 🐦 **Share to X** — Web Share API on mobile, link-with-OG-image fallback on desktop
+- 📱 **Mobile-First** — Responsive, thumb-friendly layout
+- 🔒 **Privacy** — Photos never leave your browser (except when explicitly sharing)
+
+## Quick Start
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Share-to-X Setup (Vercel Blob)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The "Share to X" fallback (desktop) uploads the card image to Vercel Blob so X's crawler can fetch the OG image. To enable this:
 
-## Learn More
+1. **Create a Vercel Blob store** in your Vercel project dashboard:
+   - Go to **Storage** → **Create Database** → **Blob**
+   - Name it something like `hh-goa-cards`
 
-To learn more about Next.js, take a look at the following resources:
+2. **Copy the token**:
+   - After creation, go to the store → **Tokens** tab
+   - Copy the `BLOB_READ_WRITE_TOKEN`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Set the env var**:
+   ```bash
+   # .env.local
+   BLOB_READ_WRITE_TOKEN=vercel_blob_rw_xxxxx
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **In Vercel**: Add the same env var in your project's Settings → Environment Variables.
 
-## Deploy on Vercel
+> **Note**: The main card generator (upload → preview → download) works fully without Vercel Blob. Only the "Share to X via link" feature needs it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# One-command deploy
+vercel deploy
+```
+
+Or connect your GitHub repo in the Vercel dashboard for automatic deploys.
+
+### Environment Variables for Production
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `BLOB_READ_WRITE_TOKEN` | For X sharing | Vercel Blob storage token |
+
+## Tech Stack
+
+- **Next.js 14** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Canvas API** (client-side image compositing)
+- **Vercel Blob** (image storage for share links)
+- **heic2any** (HEIC → PNG conversion)
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout, fonts, SEO
+│   ├── page.tsx            # Main generator page
+│   ├── globals.css         # Global styles
+│   ├── api/upload/         # Image upload endpoint
+│   └── card/[id]/          # Shareable card page with OG tags
+├── components/
+│   ├── PhotoUploader.tsx   # Upload dropzone
+│   ├── CardCanvas.tsx      # Canvas rendering + download/share
+│   └── CardForm.tsx        # Input form
+└── lib/
+    ├── builderTitles.ts    # Title list + selection logic
+    ├── canvasRenderer.ts   # Core canvas drawing functions
+    └── imageUtils.ts       # Image processing utilities
+```
+
+## Design
+
+- **Colors**: Deep navy `#0a0e1a` + electric lime `#c8ff00` + hot coral `#ff4d6a`
+- **Fonts**: Space Grotesk + JetBrains Mono
+- **Card**: 1080×1350px, ticket-stub shape, diagonal branded band, grain texture
+
+## License
+
+MIT
